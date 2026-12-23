@@ -62,7 +62,21 @@
           folded away. The iframe is lazy, so it loads only when opened.
         {% endcomment %}
         {% if post.photos %}
-          <div class="post-excerpt-photos">
+          {% comment %} more than 5 photos: scrollable carousel with arrows {% endcomment %}
+          {% assign carousel = post.photos.size | plus: 0 %}
+          <div
+            class="post-excerpt-photos"
+            {% if carousel > 5 %}data-carousel{% endif %}
+          >
+            {% if carousel > 5 %}
+              <button class="photos-prev" aria-label="Previous photos" hidden>
+                {% include icon.html icon="fa-solid fa-chevron-left" %}
+              </button>
+              <button class="photos-next" aria-label="Next photos">
+                {% include icon.html icon="fa-solid fa-chevron-right" %}
+              </button>
+            {% endif %}
+            <div class="post-excerpt-photos-track">
             {% for photo in post.photos %}
               <a href="{{ photo | relative_url | uri_escape }}" aria-label="Open photo {{ forloop.index }}">
                 <img
@@ -73,6 +87,7 @@
                 >
               </a>
             {% endfor %}
+            </div>
           </div>
         {% endif %}
         <details class="post-excerpt-linkedin">

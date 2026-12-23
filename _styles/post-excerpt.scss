@@ -78,9 +78,69 @@ $wrap: 800px;
 }
 
 .post-excerpt-photos {
+  position: relative;
+}
+
+.post-excerpt-photos-track {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
   gap: 8px;
+}
+
+// more than 5 photos: one scrolling row, 5 visible (3 on narrow cards)
+.post-excerpt-photos[data-carousel] .post-excerpt-photos-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.post-excerpt-photos[data-carousel] .post-excerpt-photos-track::-webkit-scrollbar {
+  display: none;
+}
+
+.post-excerpt-photos[data-carousel] .post-excerpt-photos-track > a {
+  flex: 0 0 calc((100% - 4 * 8px) / 5);
+  scroll-snap-align: start;
+}
+
+@container (max-width: 600px) {
+  .post-excerpt-photos[data-carousel] .post-excerpt-photos-track > a {
+    flex-basis: calc((100% - 2 * 8px) / 3);
+  }
+}
+
+.photos-prev,
+.photos-next {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: var(--shadow);
+  color: #000;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.photos-prev {
+  left: 6px;
+}
+
+.photos-next {
+  right: 6px;
+}
+
+.photos-prev[hidden],
+.photos-next[hidden] {
+  display: none;
 }
 
 .post-excerpt-photos img {
