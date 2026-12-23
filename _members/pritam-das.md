@@ -1,6 +1,6 @@
 ---
 name: Pritam Das
-image: images/pritam.jpeg
+image: images/pritam.jpg
 role: principal-investigator
 affiliation: CSRE, IIT Bombay
 aliases:
