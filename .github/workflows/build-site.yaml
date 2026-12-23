@@ -50,6 +50,20 @@ jobs:
       - name: Install Python packages
         run: python -m pip install --upgrade --requirement ./_cite/requirements.txt
 
+      # fill in posts that only give a `linkedin:` link (title, date, photos,
+      # summary), then save the result so it's done once, not on every build
+      - name: Import LinkedIn posts
+        id: linkedin
+        continue-on-error: true
+        run: python _cite/linkedin_sync.py
+
+      - name: Commit imported LinkedIn posts
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          file_pattern: "_posts images"
+          add_options: "--all"
+          commit_message: "Import LinkedIn posts"
+
       - name: Generate responsive image variants
         run: python _cite/image_sync.py
 

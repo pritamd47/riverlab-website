@@ -67,3 +67,35 @@ $wrap: 800px;
     height: $thumb-size;
   }
 }
+
+.post-excerpt-text > .linkedin-embed {
+  width: 100%;
+}
+
+.post-excerpt-text > .post-excerpt-photos,
+.post-excerpt-text > .post-excerpt-linkedin {
+  width: 100%;
+}
+
+.post-excerpt-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+}
+
+.post-excerpt-photos img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--rounded);
+}
+
+.post-excerpt-linkedin > summary {
+  cursor: pointer;
+  font-weight: var(--semi-bold);
+}
+
+.post-excerpt-linkedin > .linkedin-embed {
+  margin: 20px 0 0;
+}

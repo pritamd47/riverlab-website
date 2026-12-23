@@ -1,0 +1,24 @@
+---
+---
+
+.linkedin-embed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin: 40px 0;
+}
+
+.linkedin-embed iframe {
+  width: 100%;
+  max-width: 550px;
+  border: none;
+  border-radius: var(--rounded);
+  box-shadow: var(--shadow);
+  background: #fff;
+}
+
+.linkedin-embed figcaption {
+  font-style: italic;
+  text-align: center;
+}

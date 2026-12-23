@@ -124,7 +124,7 @@ We explore how weather forecast products can be coupled with satellite-based res
 
 ## Latest News
 
-{% include list.html data="posts" component="post-excerpt" limit=3 %}
+{% include list.html data="posts" component="post-excerpt" limit=3 linkedin_collapse=true %}
 
 {%
   include button.html

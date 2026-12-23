@@ -55,6 +55,33 @@
       <p data-search="{{ search }}">
         {{ excerpt }}
       </p>
+
+      {% if post.linkedin and include.linkedin_collapse %}
+        {% comment %}
+          Compact mode (homepage): photo strip, with the LinkedIn post
+          folded away. The iframe is lazy, so it loads only when opened.
+        {% endcomment %}
+        {% if post.photos %}
+          <div class="post-excerpt-photos">
+            {% for photo in post.photos %}
+              <a href="{{ photo | relative_url | uri_escape }}" aria-label="Open photo {{ forloop.index }}">
+                <img
+                  src="{{ photo | relative_url | uri_escape }}"
+                  alt="{{ title | regex_strip }}, photo {{ forloop.index }}"
+                  loading="lazy"
+                  {% include fallback.html %}
+                >
+              </a>
+            {% endfor %}
+          </div>
+        {% endif %}
+        <details class="post-excerpt-linkedin">
+          <summary>Show the full LinkedIn post</summary>
+          {% include linkedin.html post=post.linkedin height=post.linkedin_height %}
+        </details>
+      {% elsif post.linkedin %}
+        {% include linkedin.html post=post.linkedin height=post.linkedin_height %}
+      {% endif %}
     </div>
   </div>
 </div>

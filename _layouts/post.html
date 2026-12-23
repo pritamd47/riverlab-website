@@ -19,6 +19,10 @@ layout: default
 
 {{ content }}
 
+{% if page.linkedin %}
+  {% include linkedin.html post=page.linkedin height=page.linkedin_height %}
+{% endif %}
+
 {% include section.html %}
 
 {% include post-nav.html post=page %}

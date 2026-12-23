@@ -7,6 +7,9 @@ ls
 # run cite process
 python3 _cite/cite.py
 
+# fill in posts that only give a `linkedin:` link
+python3 _cite/linkedin_sync.py
+
 # generate responsive image variants for all images on startup
 python3 _cite/image_sync.py
 

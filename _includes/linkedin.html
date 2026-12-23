@@ -1,0 +1,42 @@
+{% comment %}
+  Embed a LinkedIn post.
+  Usage: {% include linkedin.html post="..." height="600" %}
+  `post` accepts any of:
+    - a URN:          urn:li:share:123... / urn:li:activity:123... / urn:li:ugcPost:123...
+    - a post URL:     https://www.linkedin.com/posts/user_slug-activity-123...-abcd (or -ugcPost-/-share-)
+  Short lnkd.in links are swapped for the full URL by _cite/linkedin_sync.py,
+  which also fills in title, date, photos and summary.
+    - a feed URL:     https://www.linkedin.com/feed/update/urn:li:activity:123.../
+    - the iframe src from LinkedIn's "Embed this post" code
+{% endcomment %}
+
+{% assign post = include.post | default: "" | strip %}
+{% assign urn = post | regex_scan: "(urn:li:[A-Za-z]+:[0-9]+)" %}
+{% unless urn and urn != "" %}
+  {% comment %} /posts/ URLs end in e.g. -activity-123..., -ugcPost-123... or -share-123... {% endcomment %}
+  {% assign kind = post | regex_scan: "(activity|ugcPost|share)-[0-9]{10,}" %}
+  {% assign id = post | regex_scan: "(?:activity|ugcPost|share)-([0-9]{10,})" %}
+  {% if id and id != "" %}
+    {% assign urn = "urn:li:" | append: kind | append: ":" | append: id %}
+  {% endif %}
+{% endunless %}
+
+{% if urn and urn != "" %}
+  {% assign view = "https://www.linkedin.com/feed/update/" | append: urn | append: "/" %}
+  <figure class="linkedin-embed">
+    <iframe
+      src="https://www.linkedin.com/embed/feed/update/{{ urn }}"
+      height="{{ include.height | default: 600 }}"
+      title="Embedded LinkedIn post"
+      frameborder="0"
+      allowfullscreen
+      loading="lazy"
+    ></iframe>
+    <figcaption>
+      <a href="{{ view }}">View on LinkedIn</a>
+    </figcaption>
+  </figure>
+{% else %}
+  {% capture message %}Could not find a LinkedIn post id in `{{ post }}`.{% endcapture %}
+  {% include alert.html type="warning" content=message %}
+{% endif %}
