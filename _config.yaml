@@ -18,7 +18,7 @@ links:
 # CV sync settings, used by cv/sync.sh (not needed in CI — it only pulls in
 # a local, machine-specific master copy; typesetting itself doesn't depend on it)
 cv:
-  source: /Users/pdas47/Library/CloudStorage/Dropbox/Documents/career/CV and Resumes/latex/main.tex
+  source: /Users/pdas47/projects/lab_website/main.tex
   dest: cv/main.tex
 
 ### jekyll settings
