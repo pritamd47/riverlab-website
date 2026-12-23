@@ -1,5 +1,8 @@
 # start with official ruby docker image as base
-FROM ruby:3.1.2
+FROM ruby:3.1-bookworm
+
+# bookworm's pip refuses system-wide installs (PEP 668); fine in a single-purpose container
+ENV PIP_BREAK_SYSTEM_PACKAGES=1
 
 # set working directory within container
 WORKDIR /usr/src/app
@@ -13,7 +16,7 @@ RUN VERSION=$(grep -A 1 'BUNDLED WITH' Gemfile.lock | tail -n 1 | xargs); \
     bundle _${VERSION}_ install
 
 # install python
-RUN apt update && apt install -y python3 python3-pip
+RUN apt-get update && apt-get install -y python3 python3-pip && rm -rf /var/lib/apt/lists/*
 
 # install python packages
 RUN python3 -m pip install --no-cache-dir --upgrade --requirement requirements.txt
